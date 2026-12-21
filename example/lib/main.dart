@@ -1482,7 +1482,7 @@ class _BixatKeyMouseDemoState extends State<BixatKeyMouseDemo>
     }
 
     // Print to console
-    print(buffer.toString());
+    debugPrint(buffer.toString());
 
     _updateStatus('Test results exported to console. Check the debug output.');
   }

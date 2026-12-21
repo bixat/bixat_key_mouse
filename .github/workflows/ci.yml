@@ -51,6 +51,9 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev libstdc++-12-dev xvfb
+      - name: Resolve dependencies the way a new user would
+        working-directory: example
+        run: rm pubspec.lock && flutter pub get
       - name: Rust unit tests
         working-directory: rust
         run: cargo test --locked

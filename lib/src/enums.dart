@@ -165,29 +165,29 @@ enum KeyCodeWindows {
   vk4(0x34),
   vk6(0x36),
   vk5(0x35),
-  vkEqual(0x3D),
+  vkEqual(0xBB),
   vk9(0x39),
   vk7(0x37),
-  vkMinus(0x2D),
+  vkMinus(0xBD),
   vk8(0x38),
   vk0(0x30),
-  vkRightBracket(0x5D),
+  vkRightBracket(0xDD),
   vkO(0x4F),
   vkU(0x55),
-  vkLeftBracket(0x5B),
+  vkLeftBracket(0xDB),
   vkI(0x49),
   vkP(0x50),
   vkL(0x4C),
   vkJ(0x4A),
-  vkQuote(0x27),
+  vkQuote(0xDE),
   vkK(0x4B),
-  vkSemicolon(0x3B),
-  vkBackslash(0x5C),
-  vkComma(0x2C),
-  vkSlash(0x2F),
+  vkSemicolon(0xBA),
+  vkBackslash(0xDC),
+  vkComma(0xBC),
+  vkSlash(0xBF),
   vkN(0x4E),
   vkM(0x4D),
-  vkPeriod(0x2E),
+  vkPeriod(0xBE),
   vkGrave(0xC0),
   vkNumPadDecimal(0x6E),
   vkNumPadMultiply(0x6A),
@@ -207,6 +207,7 @@ enum KeyCodeWindows {
   vkNumPad9(0x69),
   vkReturn(0x0D),
   vkTab(0x09),
+  vkBackspace(0x08),
   vkSpace(0x20),
   vkDelete(0x2E),
   vkEscape(0x1B),
@@ -324,6 +325,7 @@ enum KeyCodeLinux {
   xkNumPad9(0xFFB9),
   xkReturn(0xFF0D),
   xkTab(0xFF09),
+  xkBackspace(0xFF08),
   xkSpace(0x0020),
   xkDelete(0xFFFF),
   xkEscape(0xFF1B),
@@ -435,6 +437,8 @@ enum UniversalKey {
   numPadMultiply,
   numPadAdd,
   numPadDivide,
+
+  /// Indistinguishable from [returnKey] on Windows.
   numPadEnter,
   numPadSubtract,
   numPad0,
@@ -452,6 +456,8 @@ enum UniversalKey {
   returnKey,
   tab,
   space,
+
+  /// Backspace on every platform. See [forwardDelete] for the Delete key.
   delete,
 
   // Modifiers
@@ -464,6 +470,8 @@ enum UniversalKey {
   rightAlt,
   rightCommand,
   capsLock,
+
+  /// The Fn key. Only available on macOS.
   function,
 
   // Function keys

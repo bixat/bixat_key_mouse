@@ -251,7 +251,7 @@ class WindowsKeyCode implements PlatformKeyCode {
     UniversalKey.returnKey: KeyCodeWindows.vkReturn,
     UniversalKey.tab: KeyCodeWindows.vkTab,
     UniversalKey.space: KeyCodeWindows.vkSpace,
-    UniversalKey.delete: KeyCodeWindows.vkDelete,
+    UniversalKey.delete: KeyCodeWindows.vkBackspace,
     UniversalKey.escape: KeyCodeWindows.vkEscape,
 
     // Modifiers
@@ -264,7 +264,6 @@ class WindowsKeyCode implements PlatformKeyCode {
     UniversalKey.rightAlt: KeyCodeWindows.vkRightAlt,
     UniversalKey.rightCommand: KeyCodeWindows.vkRightWin,
     UniversalKey.capsLock: KeyCodeWindows.vkCapsLock,
-    UniversalKey.function: KeyCodeWindows.vkFunction,
 
     // Function keys
     UniversalKey.f1: KeyCodeWindows.vkF1,
@@ -410,7 +409,7 @@ class LinuxKeyCode implements PlatformKeyCode {
     UniversalKey.returnKey: KeyCodeLinux.xkReturn,
     UniversalKey.tab: KeyCodeLinux.xkTab,
     UniversalKey.space: KeyCodeLinux.xkSpace,
-    UniversalKey.delete: KeyCodeLinux.xkDelete,
+    UniversalKey.delete: KeyCodeLinux.xkBackspace,
     UniversalKey.escape: KeyCodeLinux.xkEscape,
 
     // Modifiers
@@ -423,7 +422,6 @@ class LinuxKeyCode implements PlatformKeyCode {
     UniversalKey.rightAlt: KeyCodeLinux.xkRightAlt,
     UniversalKey.rightCommand: KeyCodeLinux.xkRightWin,
     UniversalKey.capsLock: KeyCodeLinux.xkCapsLock,
-    UniversalKey.function: KeyCodeLinux.xkFunction,
 
     // Function keys
     UniversalKey.f1: KeyCodeLinux.xkF1,

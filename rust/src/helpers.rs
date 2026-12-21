@@ -1,16 +1,16 @@
-use enigo::{Axis, Button, Coordinate, Key};
+use enigo::{Axis, Button, Coordinate};
 
 pub fn get_mouse_button_by_index(index: i32) -> Button {
     match index {
-        1 => Button::Left,
-        3 => Button::Middle,
+        0 => Button::Left,
+        1 => Button::Middle,
         2 => Button::Right,
-        4 => Button::Back,
-        5 => Button::Forward,
-        6 => Button::ScrollUp,
-        7 => Button::ScrollDown,
-        8 => Button::ScrollLeft,
-        9 => Button::ScrollRight,
+        3 => Button::Back,
+        4 => Button::Forward,
+        5 => Button::ScrollUp,
+        6 => Button::ScrollDown,
+        7 => Button::ScrollLeft,
+        8 => Button::ScrollRight,
         _ => Button::Left,
     }
 }

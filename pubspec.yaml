@@ -1,6 +1,6 @@
 name: bixat_key_mouse
 description: "This package allows users to control mouse and keyboard on desktop platforms."
-version: 1.0.3
+version: 1.1.0
 homepage: https://bixat.dev
 repository: https://github.com/bixat/bixat_key_mouse
 issue_tracker: https://github.com/bixat/bixat_key_mouse/issues
@@ -11,7 +11,9 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  flutter_rust_bridge: ^2.11.1
+  # Must match the version that generated lib/src/rust exactly: the runtime
+  # throws on initialize() otherwise.
+  flutter_rust_bridge: 2.12.0
   plugin_platform_interface: ^2.0.2
 
 dev_dependencies:
@@ -42,10 +44,6 @@ flutter:
   # Please refer to README.md for a detailed explanation.
   plugin:
     platforms:
-      android:
-        ffiPlugin: true
-      ios:
-        ffiPlugin: true
       linux:
         ffiPlugin: true
       macos:

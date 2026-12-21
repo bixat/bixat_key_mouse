@@ -1,3 +1,23 @@
+## 1.1.0
+
+* **Fixed**
+  * New installs failing in `initialize()` with a `flutter_rust_bridge` version mismatch
+  * Windows and Linux: `simulateKey` and `simulateKeyCombination` sending the wrong keys or nothing
+  * Windows: wrong key codes for symbol keys (`minus`, `equal`, `quote`, `comma`, ...)
+  * `MouseButton.middle`, `back`, `forward` and the scroll buttons triggering a different button
+  * `Direction.press` releasing the key immediately; it is now held until `Direction.release`
+  * Mouse double-clicks on macOS being sent as two single clicks
+
+* **Behavior changes**
+  * `UniversalKey.delete` is now Backspace on Windows and Linux, as it already was on macOS. Use `UniversalKey.forwardDelete` for the Delete key
+  * `UniversalKey.function` is reported as unsupported on Windows and Linux
+  * Input the operating system rejects now throws a `BixatKeyMouseException` instead of being ignored
+  * Android and iOS, which never worked, are no longer declared as supported
+
+* **Testing**
+  * CI now verifies simulated input against the real keyboard and mouse state on macOS, Windows and Linux
+  * Added a key testing tab to the example app
+
 ## 1.0.3
 
 * **Enhanced Key Mapping System**

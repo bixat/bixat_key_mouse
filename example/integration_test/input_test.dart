@@ -51,10 +51,7 @@ void main() {
 
   test('a modifier stays held while another key is clicked', () async {
     BixatKeyMouse.simulateKey(key: UniversalKey.leftShift);
-    BixatKeyMouse.simulateKey(
-      key: UniversalKey.a,
-      direction: Direction.click,
-    );
+    BixatKeyMouse.simulateKey(key: UniversalKey.a, direction: Direction.click);
     await Future<void>.delayed(const Duration(milliseconds: 50));
     final held = os.isKeyDown(UniversalKey.leftShift);
     BixatKeyMouse.simulateKey(
@@ -76,7 +73,8 @@ void main() {
   test('the mouse moves to absolute and relative positions', () async {
     BixatKeyMouse.moveMouse(x: 200, y: 210);
     expect(await eventually(() => os.cursor == (200, 210)), isTrue);
-    if (Platform.isWindows) return; // Relative moves use the user's mouse speed.
+    // Windows scales relative moves by the user's mouse speed.
+    if (Platform.isWindows) return;
     BixatKeyMouse.moveMouse(x: 30, y: 20, coordinate: Coordinate.relative);
     expect(await eventually(() => os.cursor == (230, 230)), isTrue);
   });
