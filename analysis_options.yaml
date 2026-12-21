@@ -1,6 +1,7 @@
 analyzer:
   exclude:
     - build/**
+    - cargokit/**
     - windows/**
     - macos/**
     - linux/**
