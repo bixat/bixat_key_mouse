@@ -39,3 +39,27 @@ pub fn get_axis_by_index(index: i32) -> Axis {
         _ => Axis::Vertical,
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Indices must follow the declaration order of the Dart `MouseButton` enum.
+    #[test]
+    fn mouse_buttons_match_dart_enum() {
+        let expected = [
+            Button::Left,
+            Button::Middle,
+            Button::Right,
+            Button::Back,
+            Button::Forward,
+            Button::ScrollUp,
+            Button::ScrollDown,
+            Button::ScrollLeft,
+            Button::ScrollRight,
+        ];
+        for (index, button) in expected.into_iter().enumerate() {
+            assert_eq!(get_mouse_button_by_index(index as i32), button);
+        }
+    }
+}
