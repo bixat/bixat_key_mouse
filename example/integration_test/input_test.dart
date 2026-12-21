@@ -3,6 +3,7 @@
 import 'dart:io';
 
 import 'package:bixat_key_mouse/bixat_key_mouse.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 
@@ -18,10 +19,17 @@ Future<bool> eventually(bool Function() condition) async {
 }
 
 void main() {
-  IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+  final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   final os = OsInput();
 
-  setUpAll(BixatKeyMouse.initialize);
+  setUpAll(() async {
+    // The test window can receive the simulated keys itself, and the test
+    // binding asserts on real key events. The state is read from the OS, so
+    // the window can ignore them.
+    binding.platformDispatcher.onKeyData = (_) => true;
+    SystemChannels.keyEvent.setMessageHandler(null);
+    await BixatKeyMouse.initialize();
+  });
 
   test('every supported key is held by press and freed by release', () async {
     // Caps Lock and Fn are toggles/firmware keys: macOS reports no key state.
