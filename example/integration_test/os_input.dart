@@ -211,8 +211,26 @@ class _MacInput implements OsInput {
         void Function(Pointer<Void>)
       >('CFRelease');
 
+  late final _flags = _lib
+      .lookupFunction<Uint64 Function(Int32), int Function(int)>(
+        'CGEventSourceFlagsState',
+      );
+
+  /// The key state table does not list the right-hand modifiers, but the
+  /// modifier flags have a separate bit for each (NX_DEVICER*KEYMASK).
+  static const _rightModifierFlags = {
+    UniversalKey.rightShift: 0x0004,
+    UniversalKey.rightCommand: 0x0010,
+    UniversalKey.rightAlt: 0x0040,
+    UniversalKey.rightControl: 0x2000,
+  };
+
   @override
-  bool isKeyDown(UniversalKey key) => _key(_hidSystemState, key.code);
+  bool isKeyDown(UniversalKey key) {
+    final flag = _rightModifierFlags[key];
+    if (flag != null) return _flags(_hidSystemState) & flag != 0;
+    return _key(_hidSystemState, key.code);
+  }
 
   @override
   bool? isButtonDown(MouseButton button) => switch (button) {
