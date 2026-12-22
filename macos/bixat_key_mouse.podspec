@@ -4,14 +4,14 @@
 #
 Pod::Spec.new do |s|
   s.name             = 'bixat_key_mouse'
-  s.version          = '0.0.1'
-  s.summary          = 'A new Flutter FFI plugin project.'
+  s.version          = '1.1.0'
+  s.summary          = 'Simulate keyboard and mouse input on desktop platforms.'
   s.description      = <<-DESC
-A new Flutter FFI plugin project.
+Control the mouse and keyboard from Flutter desktop apps, backed by Rust.
                        DESC
-  s.homepage         = 'http://example.com'
+  s.homepage         = 'https://bixat.dev'
   s.license          = { :file => '../LICENSE' }
-  s.author           = { 'Your Company' => 'email@example.com' }
+  s.author           = 'Bixat'
 
   # This will ensure the source files in Classes/ are included in the native
   # builds of apps using this FFI plugin. Podspec does not support relative
@@ -21,7 +21,7 @@ A new Flutter FFI plugin project.
   s.source_files     = 'Classes/**/*'
   s.dependency 'FlutterMacOS'
 
-  s.platform = :osx, '10.11'
+  s.platform = :osx, '10.15'
   s.pod_target_xcconfig = { 'DEFINES_MODULE' => 'YES' }
   s.swift_version = '5.0'
 

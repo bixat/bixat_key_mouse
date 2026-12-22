@@ -1,6 +1,6 @@
 # 🖱️ Bixat Key Mouse
 
-A powerful cross-platform Flutter plugin for simulating keyboard and mouse events on desktop platforms (Linux, Windows, macOS & BSD). Built with Rust for high performance and reliability.
+A powerful cross-platform Flutter plugin for simulating keyboard and mouse events on desktop platforms (Linux, Windows & macOS). Built with Rust for high performance and reliability.
 
 ## ✨ Features
 
@@ -41,13 +41,19 @@ Then run `flutter pub get` to install the package.
 
 ## Supported Platforms
 
-| Platform | Tested |
-| -------- | ------ |
-| Linux    | No     |
-| Windows  | No     |
-| macOS    | Yes    |
-| BSD      | No     |
+| Platform | Requirements |
+| -------- | ------------ |
+| macOS    | 10.15+, and the Accessibility permission (see below) |
+| Windows  | - |
+| Linux    | An X11 session. Native Wayland is not supported; under XWayland only X11 windows receive input |
 
+A [Rust toolchain](https://rustup.rs) is needed to build apps that use this plugin.
+
+CI simulates real input on all three platforms and reads the resulting keyboard and mouse state back from the operating system.
+
+### macOS permission
+
+macOS only lets an app control the keyboard and mouse once the user allows it in **System Settings > Privacy & Security > Accessibility**. The system prompt is shown on the first simulated input; until permission is granted, calls throw a `BixatKeyMouseException`.
 
 ## 🚀 Getting Started
 
@@ -98,7 +104,7 @@ BixatKeyMouse.pressMouseButton(
 
 // Release mouse button
 BixatKeyMouse.pressMouseButton(
-  button: MouseButton.left,
+  button: MouseButton.right,
   direction: Direction.release,
 );
 
@@ -118,7 +124,7 @@ BixatKeyMouse.scrollMouse(
 ### Keyboard Simulation
 
 ```dart
-// Press a single key
+// Press a key and hold it down
 BixatKeyMouse.simulateKey(
   key: UniversalKey.a,
   direction: Direction.press,
@@ -132,7 +138,7 @@ BixatKeyMouse.simulateKey(
 
 // Click a key (press and release)
 BixatKeyMouse.simulateKey(
-  key: UniversalKey.enter,
+  key: UniversalKey.returnKey,
   direction: Direction.click,
 );
 
@@ -142,9 +148,12 @@ BixatKeyMouse.simulateKeyCombination(
   duration: Duration(milliseconds: 100),
 );
 
-// Simulate Cmd+V on macOS or Ctrl+V on Windows/Linux
+// Paste: Cmd+V on macOS, Ctrl+V on Windows/Linux
+final modifier = Platform.isMacOS // import 'dart:io';
+    ? UniversalKey.leftCommand
+    : UniversalKey.leftControl;
 BixatKeyMouse.simulateKeyCombination(
-  keys: [UniversalKey.leftCommand, UniversalKey.v],
+  keys: [modifier, UniversalKey.v],
   duration: Duration(milliseconds: 50),
 );
 ```
@@ -160,6 +169,12 @@ BixatKeyMouse.enterText(text: 'This is automated text input.');
 ```
 
 ## 📚 API Reference
+
+### Errors
+
+Every method except `initialize()` throws a `BixatKeyMouseException` when the operating system rejects the input. Keys that a platform does not have throw an `UnsupportedError`; check `key.isSupported` first.
+
+A key or button pressed with `Direction.press` stays down until you release it, so always send the matching `Direction.release`.
 
 ### Core Methods
 
@@ -240,7 +255,7 @@ Cross-platform key identifiers. Includes:
 - Modifiers: `leftControl`, `leftShift`, `leftAlt`, `leftCommand`, `rightControl`, etc.
 - Symbols: `equal`, `minus`, `leftBracket`, `rightBracket`, `quote`, etc.
 - Navigation: `arrowLeft`, `arrowRight`, `arrowUp`, `arrowDown`, `home`, `end`, `pageUp`, `pageDown`
-- Special: `returnKey`, `tab`, `space`, `delete`, `escape`, `capsLock`, `function`
+- Special: `returnKey`, `tab`, `space`, `delete` (Backspace), `forwardDelete` (Delete), `escape`, `capsLock`, `function` (macOS only)
 - Media: `volumeUp`, `volumeDown`, `mute`
 
 ## 🔧 Advanced Usage
@@ -249,18 +264,21 @@ Cross-platform key identifiers. Includes:
 
 ```dart
 // Automate a copy-paste operation
+final modifier = Platform.isMacOS
+    ? UniversalKey.leftCommand
+    : UniversalKey.leftControl;
 await Future.delayed(Duration(seconds: 1));
 
 // Select all text (Ctrl+A / Cmd+A)
 BixatKeyMouse.simulateKeyCombination(
-  keys: [UniversalKey.leftCommand, UniversalKey.a],
+  keys: [modifier, UniversalKey.a],
 );
 
 await Future.delayed(Duration(milliseconds: 100));
 
 // Copy (Ctrl+C / Cmd+C)
 BixatKeyMouse.simulateKeyCombination(
-  keys: [UniversalKey.leftCommand, UniversalKey.c],
+  keys: [modifier, UniversalKey.c],
 );
 
 await Future.delayed(Duration(milliseconds: 100));
@@ -271,7 +289,7 @@ BixatKeyMouse.pressMouseButton(button: MouseButton.left, direction: Direction.cl
 
 // Paste (Ctrl+V / Cmd+V)
 BixatKeyMouse.simulateKeyCombination(
-  keys: [UniversalKey.leftCommand, UniversalKey.v],
+  keys: [modifier, UniversalKey.v],
 );
 ```
 
@@ -281,19 +299,47 @@ The plugin automatically handles platform-specific key codes:
 
 ```dart
 // This works on all platforms
-BixatKeyMouse.simulateKey(key: UniversalKey.leftCommand);
+BixatKeyMouse.simulateKey(
+  key: UniversalKey.leftCommand,
+  direction: Direction.click,
+);
 
 // On macOS: Uses Command key
 // On Windows/Linux: Uses Windows/Super key
 
 // Check if a key is supported on current platform
 if (UniversalKey.f13.isSupported) {
-  BixatKeyMouse.simulateKey(key: UniversalKey.f13);
+  BixatKeyMouse.simulateKey(key: UniversalKey.f13, direction: Direction.click);
 }
 
 // Get platform-specific key code
 int keyCode = UniversalKey.a.code;
 ```
+
+## 🧪 Testing
+
+### Automated Key Testing
+
+This package includes a comprehensive automated testing system to verify key mappings across all platforms.
+
+**Quick Start:**
+1. Run the example app: `cd example && flutter run`
+2. Navigate to the "Key Testing" tab
+3. Click "Start Testing All Keys"
+4. Export results to console for detailed logs
+
+**For detailed testing instructions and issue reporting, see:**
+- 📖 [TESTING_README.md](TESTING_README.md) - Complete testing guide
+- 📋 [PLATFORM_KEY_MAPPINGS.md](PLATFORM_KEY_MAPPINGS.md) - Platform-specific key mappings
+- 🔍 [example/KEY_TESTING_GUIDE.md](example/KEY_TESTING_GUIDE.md) - Understanding test results
+
+**Reporting Issues:**
+If you find keys that fail tests (wrong labels or incorrect detection), please:
+1. Export the test results from the example app
+2. [Open a GitHub issue](https://github.com/bixat/bixat_key_mouse/issues/new) with the logs
+3. Include your platform, Flutter version, and keyboard type
+
+See [TESTING_README.md](TESTING_README.md) for the complete issue reporting template.
 
 ## 🏗️ Architecture
 
@@ -329,7 +375,7 @@ Special thanks to:
 ## 📞 Support
 
 - 🐛 [Report Issues](https://github.com/bixat/bixat_key_mouse/issues)
-- � [Discussions](https://github.com/bixat/bixat_key_mouse/discussions)
+- 💬 [Discussions](https://github.com/bixat/bixat_key_mouse/discussions)
 - 🌐 [Website](https://bixat.dev)
 
 ---

@@ -1,16 +1,16 @@
-use enigo::{Axis, Button, Coordinate, Key};
+use enigo::{Axis, Button, Coordinate};
 
 pub fn get_mouse_button_by_index(index: i32) -> Button {
     match index {
-        1 => Button::Left,
-        3 => Button::Middle,
+        0 => Button::Left,
+        1 => Button::Middle,
         2 => Button::Right,
-        4 => Button::Back,
-        5 => Button::Forward,
-        6 => Button::ScrollUp,
-        7 => Button::ScrollDown,
-        8 => Button::ScrollLeft,
-        9 => Button::ScrollRight,
+        3 => Button::Back,
+        4 => Button::Forward,
+        5 => Button::ScrollUp,
+        6 => Button::ScrollDown,
+        7 => Button::ScrollLeft,
+        8 => Button::ScrollRight,
         _ => Button::Left,
     }
 }
@@ -37,5 +37,29 @@ pub fn get_axis_by_index(index: i32) -> Axis {
         0 => Axis::Horizontal,
         1 => Axis::Vertical,
         _ => Axis::Vertical,
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Indices must follow the declaration order of the Dart `MouseButton` enum.
+    #[test]
+    fn mouse_buttons_match_dart_enum() {
+        let expected = [
+            Button::Left,
+            Button::Middle,
+            Button::Right,
+            Button::Back,
+            Button::Forward,
+            Button::ScrollUp,
+            Button::ScrollDown,
+            Button::ScrollLeft,
+            Button::ScrollRight,
+        ];
+        for (index, button) in expected.into_iter().enumerate() {
+            assert_eq!(get_mouse_button_by_index(index as i32), button);
+        }
     }
 }
